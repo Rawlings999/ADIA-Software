@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADIA · AI Defence Information Assistant</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="login" class="login hidden">
+  <form id="loginForm" class="login-card" autocomplete="on">
+    <div class="logo">ADIA</div>
+    <p class="sub">AI Defence Information Assistant</p>
+    <h1>Secure information.<br>Smarter decisions.</h1>
+    <label for="u">Username</label>
+    <input id="u" name="username" placeholder="Enter username" autocomplete="username" required>
+    <label for="p">Password</label>
+    <input id="p" name="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+    <p id="loginErr" class="err" role="alert"></p>
+    <button class="btn primary" type="submit">Authenticate</button>
+    <p class="fine">Authorized users only. Activity is logged.</p>
+  </form>
+</section>
+
+<div id="app" class="app hidden">
+  <aside>
+    <div class="brand"><span class="logo sm">ADIA</span><small>AI Defence Information Assistant</small></div>
+    <nav id="nav"></nav>
+    <div class="who"><span id="whoName"></span><button id="logout" class="link">Sign out</button></div>
+  </aside>
+  <main id="view" tabindex="-1"></main>
+</div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-box"><button id="modalClose" class="link close">Close</button><div id="modalBody"></div></div>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

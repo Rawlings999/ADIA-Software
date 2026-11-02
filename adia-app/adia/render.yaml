@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: adia
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: adia-data
+      mountPath: /data
+      sizeGB: 1
